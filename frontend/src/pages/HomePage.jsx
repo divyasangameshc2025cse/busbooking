@@ -105,7 +105,7 @@ function HomePage({ user }) {
   return (
     <div>
       {/* Hero & Search Section */}
-      <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white">
+      <section className="bg-gradient-to-br from-slate-950 via-teal-950 to-emerald-950 text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-700/60 px-3 py-1 text-xs font-semibold text-blue-100 ring-1 ring-blue-400/30">
@@ -121,7 +121,7 @@ function HomePage({ user }) {
 
           <form
             onSubmit={handleSearch}
-            className="mt-8 grid gap-4 rounded-2xl bg-white p-4 text-slate-900 shadow-xl sm:p-6 md:grid-cols-2 lg:grid-cols-5"
+            className="mt-8 grid gap-4 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl shadow-teal-950/20 sm:p-6 md:grid-cols-2 lg:grid-cols-5"
           >
             <div>
               <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-500">

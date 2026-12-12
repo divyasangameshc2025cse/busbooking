@@ -142,7 +142,7 @@ Docker Compose runs the frontend, backend, and MongoDB. MongoDB data is kept in 
    ```powershell
    Copy-Item .env.example .env
    ```
-   Set `VITE_API_URL` to the publicly reachable backend URL, including `/api` (for example, `https://api.example.com/api`), and `CLIENT_URL` to the frontend's public origin (for example, `https://app.example.com`). The frontend API URL is embedded during its image build, so rebuild after changing it.
+   Set `VITE_API_URL` to the publicly reachable backend URL, including `/api` (for example, `https://api.example.com/api`), and `CLIENT_URL` to the frontend's public origin (for example, `https://app.example.com`, without a trailing slash). The frontend API URL is embedded during its image build, so rebuild after changing it.
 2. Start the deployment:
    ```bash
    docker compose up -d --build

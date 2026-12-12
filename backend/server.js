@@ -18,10 +18,11 @@ const driverRoutes = require('./routes/driverRoutes');
 dotenv.config();
 
 const app = express();
+const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').trim().replace(/\/+$/, '');
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: clientUrl,
     credentials: true
   })
 );

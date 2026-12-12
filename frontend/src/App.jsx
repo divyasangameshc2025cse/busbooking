@@ -54,7 +54,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-slate-50">
+      <div className="flex min-h-screen flex-col bg-stone-50">
         <Navbar user={user} onLogout={handleLogout} />
         <main className="flex-1">
           <Routes>
