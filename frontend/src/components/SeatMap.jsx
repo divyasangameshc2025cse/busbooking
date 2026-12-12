@@ -19,7 +19,7 @@ function SeatMap({ seats, selectedSeats, onToggleSeat, busType }) {
         disabled={isBooked}
         onClick={() => onToggleSeat(seat.seatNumber)}
         title={`Seat ${seat.seatNumber} (${seat.seatType}) - ${seat.status}`}
-        className={`flex flex-col items-center justify-center rounded-lg border text-xs font-semibold transition ${
+        className={`flex flex-col items-center justify-center rounded-xl border text-xs font-bold transition hover:-translate-y-0.5 ${
           isSleeper ? 'h-14 w-16' : 'h-12 w-12'
         } ${buttonStyle}`}
       >
@@ -43,7 +43,7 @@ function SeatMap({ seats, selectedSeats, onToggleSeat, busType }) {
       .sort((a, b) => a - b);
 
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+      <div className="seat-deck rounded-2xl border border-slate-200 p-4 sm:p-5">
         <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-2">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
             {deckName} Deck

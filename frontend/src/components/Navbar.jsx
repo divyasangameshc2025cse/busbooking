@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bus, Menu, X, LogOut, UserCircle, Shield, Compass } from 'lucide-react';
+import { ArrowRight, Bus, Compass, LogOut, Menu, Shield, UserCircle, X } from 'lucide-react';
 
 function Navbar({ user, onLogout }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,91 +12,84 @@ function Navbar({ user, onLogout }) {
     navigate('/login');
   };
 
-  const getDashboardPath = () => {
-    if (!user) return '/login';
-    if (user.role === 'admin') return '/admin/dashboard';
-    if (user.role === 'driver') return '/driver/dashboard';
-    return '/passenger/dashboard';
-  };
+  const dashboardPath = user?.role === 'admin'
+    ? '/admin/dashboard'
+    : user?.role === 'driver'
+      ? '/driver/dashboard'
+      : '/passenger/dashboard';
+
+  const dashboardLabel = user?.role === 'admin'
+    ? 'Operations'
+    : user?.role === 'driver'
+      ? 'Driver portal'
+      : 'My trips';
+
+  const RoleIcon = user?.role === 'admin' ? Shield : user?.role === 'driver' ? Compass : UserCircle;
 
   return (
-    <nav className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <nav className="site-nav no-print sticky top-0 z-40 border-b">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+        <div className="flex h-[76px] items-center justify-between">
+          <Link to="/" className="group flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-700 text-white shadow-lg shadow-teal-900/20 transition group-hover:-rotate-3 group-hover:scale-105">
               <Bus className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-tight text-slate-900">BusBooking</span>
-              <span className="block text-[11px] font-medium text-slate-500">Smart Transit Platform</span>
-            </div>
+            </span>
+            <span>
+              <span className="block text-[17px] font-extrabold tracking-tight text-slate-900">BusBooking</span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Go further, simply</span>
+            </span>
           </Link>
 
-          <div className="hidden items-center gap-6 md:flex">
-            <Link to="/" className="text-sm font-medium text-slate-600 transition hover:text-blue-600">
-              Search Buses
+          <div className="hidden items-center gap-7 md:flex">
+            <Link to="/" className="text-sm font-semibold text-slate-600 hover:text-teal-700">
+              Find a trip
             </Link>
-
-            {!user && (
+            {!user ? (
               <>
+                <Link to="/login/driver" className="text-sm font-medium text-slate-500 hover:text-teal-700">
+                  Driver
+                </Link>
+                <Link to="/login/admin" className="text-sm font-medium text-slate-500 hover:text-teal-700">
+                  Admin
+                </Link>
                 <Link
                   to="/login/passenger"
-                  className="text-sm font-medium text-slate-600 transition hover:text-blue-600"
+                  className="rounded-full px-3 py-2 text-sm font-bold text-slate-700 hover:bg-white"
                 >
-                  Passenger Login
-                </Link>
-                <Link
-                  to="/login/driver"
-                  className="text-sm font-medium text-slate-600 transition hover:text-blue-600"
-                >
-                  Driver Login
-                </Link>
-                <Link
-                  to="/login/admin"
-                  className="text-sm font-medium text-slate-600 transition hover:text-blue-600"
-                >
-                  Admin Login
+                  Sign in
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-teal-900/15 hover:bg-teal-800"
                 >
-                  Register
+                  Get started <ArrowRight className="h-4 w-4" />
                 </Link>
               </>
-            )}
-
-            {user && (
-              <div className="flex items-center gap-4">
+            ) : (
+              <div className="flex items-center gap-3">
                 <Link
-                  to={getDashboardPath()}
-                  className="flex items-center gap-1.5 rounded-lg bg-blue-50 px-3.5 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+                  to={dashboardPath}
+                  className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-2.5 text-sm font-bold text-teal-800 ring-1 ring-teal-100 hover:bg-teal-100"
                 >
-                  {user.role === 'admin' && <Shield className="h-4 w-4" />}
-                  {user.role === 'driver' && <Compass className="h-4 w-4" />}
-                  {user.role === 'passenger' && <UserCircle className="h-4 w-4" />}
-                  <span>
-                    {user.role === 'admin'
-                      ? 'Admin Panel'
-                      : user.role === 'driver'
-                        ? 'Driver Portal'
-                        : 'My Bookings'}
-                  </span>
+                  <RoleIcon className="h-4 w-4" />
+                  {dashboardLabel}
                 </Link>
-
-                <div className="flex items-center gap-2 border-l border-slate-200 pl-4">
-                  <div className="text-right">
-                    <p className="text-sm font-semibold text-slate-800">{user.name}</p>
-                    <p className="text-xs capitalize text-slate-500">{user.role}</p>
+                <div className="flex items-center gap-3 border-l border-slate-200 pl-4">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-200 text-sm font-extrabold text-slate-700">
+                    {user.name?.charAt(0)?.toUpperCase()}
+                  </span>
+                  <div className="leading-tight">
+                    <p className="max-w-32 truncate text-sm font-bold text-slate-800">{user.name}</p>
+                    <p className="text-[11px] capitalize text-slate-500">{user.role}</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleLogoutClick}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-red-50 hover:text-red-600 hover:border-red-200"
+                    className="rounded-full p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                    aria-label="Log out"
+                    title="Log out"
                   >
                     <LogOut className="h-4 w-4" />
-                    Logout
                   </button>
                 </div>
               </div>
@@ -106,71 +99,44 @@ function Navbar({ user, onLogout }) {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
-            aria-label="Toggle Menu"
+            className="rounded-xl p-2.5 text-slate-700 hover:bg-white md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Search Buses
+        <div className="border-t border-slate-200 bg-white px-4 py-4 shadow-xl md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            <Link to="/" onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-teal-50">
+              Find a trip
             </Link>
-            {!user ? (
+            {user ? (
               <>
-                <Link
-                  to="/login/passenger"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Passenger Login
+                <Link to={dashboardPath} onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-teal-800 hover:bg-teal-50">
+                  {dashboardLabel}
                 </Link>
-                <Link
-                  to="/login/driver"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Driver Login
-                </Link>
-                <Link
-                  to="/login/admin"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-                >
-                  Admin Login
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white"
-                >
-                  Register as Passenger
-                </Link>
+                <button type="button" onClick={handleLogoutClick} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50">
+                  Log out ({user.name})
+                </button>
               </>
             ) : (
               <>
-                <Link
-                  to={getDashboardPath()}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700"
-                >
-                  Go to Dashboard ({user.role})
+                <Link to="/login/passenger" onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-teal-50">
+                  Passenger sign in
                 </Link>
-                <button
-                  type="button"
-                  onClick={handleLogoutClick}
-                  className="rounded-lg border border-red-200 px-3 py-2 text-left text-sm font-medium text-red-600"
-                >
-                  Logout ({user.name})
-                </button>
+                <Link to="/login/driver" onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-teal-50">
+                  Driver portal
+                </Link>
+                <Link to="/login/admin" onClick={() => setMenuOpen(false)} className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-teal-50">
+                  Admin portal
+                </Link>
+                <Link to="/register" onClick={() => setMenuOpen(false)} className="mt-2 rounded-xl bg-teal-700 px-4 py-3 text-center text-sm font-bold text-white">
+                  Create passenger account
+                </Link>
               </>
             )}
           </div>
@@ -181,4 +147,3 @@ function Navbar({ user, onLogout }) {
 }
 
 export default Navbar;
-

@@ -96,9 +96,29 @@ function LoginPage({ defaultRole = 'passenger', onLogin }) {
   };
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col justify-center px-4 py-12 sm:px-6">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
-        <div className="border-b border-slate-200 bg-slate-50 p-3">
+    <div className="auth-page flex w-full flex-1 items-center px-4 py-10 sm:px-6">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="hidden max-w-lg lg:block">
+          <span className="inline-flex items-center gap-2 rounded-full bg-teal-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-teal-900">
+            <Shield className="h-3.5 w-3.5" /> Simple, secure travel
+          </span>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] text-slate-900">
+            Your next trip is closer than you think.
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-7 text-slate-600">
+            Sign in to pick up where you left off, manage your bookings, and keep every ticket in one place.
+          </p>
+          <div className="mt-8 flex items-center gap-4 rounded-2xl border border-white/80 bg-white/70 p-4 shadow-sm backdrop-blur">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-800 text-white"><Compass className="h-5 w-5" /></span>
+            <div>
+              <p className="text-sm font-bold text-slate-800">One account, every journey</p>
+              <p className="mt-0.5 text-xs text-slate-500">Book, pay, and keep your e-tickets close.</p>
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-lg">
+      <div className="auth-card overflow-hidden rounded-[28px] border border-white bg-white">
+        <div className="border-b border-slate-100 bg-slate-50/80 p-3">
           <div className="grid grid-cols-3 gap-2">
             {Object.entries(ROLE_CONFIG).map(([key, item]) => {
               const Icon = item.icon;
@@ -125,7 +145,7 @@ function LoginPage({ defaultRole = 'passenger', onLogin }) {
           </div>
         </div>
 
-        <div className="p-6 sm:p-8">
+        <div className="p-6 sm:p-9">
           <div className="mb-6 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
               <RoleIcon className="h-6 w-6" />
@@ -133,6 +153,8 @@ function LoginPage({ defaultRole = 'passenger', onLogin }) {
             <div>
               <h1 className="text-xl font-bold text-slate-900">{config.title}</h1>
               <p className="text-xs text-slate-500">{config.subtitle}</p>
+            </div>
+              </div>
             </div>
           </div>
 

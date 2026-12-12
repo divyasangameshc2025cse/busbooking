@@ -43,24 +43,24 @@ function TicketModal({ ticket, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="no-print flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#102e2a]/70 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-xl overflow-hidden rounded-[26px] bg-white shadow-2xl">
+        <div className="no-print flex items-center justify-between border-b border-white/10 bg-[#102e2a] px-6 py-4 text-white">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-            <h3 className="text-lg font-bold text-slate-900">Digital Bus Ticket</h3>
+            <CheckCircle2 className="h-5 w-5 text-teal-300" />
+            <h3 className="text-lg font-bold">Digital Bus Ticket</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200"
+            className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="p-6">
-          <div className="rounded-2xl border-2 border-dashed border-blue-200 bg-gradient-to-br from-blue-50/60 to-white p-5">
+          <div className="rounded-2xl border-2 border-dashed border-teal-200 bg-gradient-to-br from-teal-50/70 via-white to-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-blue-100 pb-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">

@@ -66,8 +66,31 @@ function RegisterPage({ onLogin }) {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
+    <div className="auth-page flex w-full flex-1 items-center px-4 py-10 sm:px-6">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="hidden max-w-lg lg:block">
+          <span className="inline-flex items-center gap-2 rounded-full bg-teal-100 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-teal-900">
+            <UserPlus className="h-3.5 w-3.5" /> Start your journey
+          </span>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-[-0.05em] text-slate-900">
+            More ways to go. One place to book.
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-7 text-slate-600">
+            Create an account and keep your plans, payments, and tickets together from the first search to the final stop.
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-white bg-white/75 p-4 shadow-sm">
+              <p className="text-2xl font-extrabold text-teal-800">01</p>
+              <p className="mt-1 text-xs font-semibold text-slate-600">Choose a route</p>
+            </div>
+            <div className="rounded-2xl border border-white bg-white/75 p-4 shadow-sm">
+              <p className="text-2xl font-extrabold text-teal-800">02</p>
+              <p className="mt-1 text-xs font-semibold text-slate-600">Travel your way</p>
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-lg">
+      <div className="auth-card rounded-[28px] border border-white bg-white p-6 sm:p-9">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
             <UserPlus className="h-6 w-6" />
@@ -75,6 +98,8 @@ function RegisterPage({ onLogin }) {
           <div>
             <h1 className="text-xl font-bold text-slate-900">Passenger Registration</h1>
             <p className="text-xs text-slate-500">Create your account to book bus tickets online</p>
+          </div>
+            </div>
           </div>
         </div>
 

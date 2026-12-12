@@ -315,10 +315,11 @@ function AdminDashboard() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="dashboard-heading mb-6 flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
         <div>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-teal-100">Fleet management</p>
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Admin Control Center</h1>
-          <p className="text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500">
             Complete CRUD management for users, fleet, routes, schedules, bookings, tickets & payments.
           </p>
         </div>
@@ -344,7 +345,7 @@ function AdminDashboard() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="mb-6 flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+      <div className="admin-tabs mb-6 flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
         {ADMIN_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;

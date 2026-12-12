@@ -2,9 +2,212 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172b2a;
+  background: #f5f7f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --ink: #172b2a;
+  --muted: #71817e;
+  --line: #e4eae6;
+  --canvas: #f5f7f4;
+  --teal: #0d9488;
+  --teal-dark: #0b625d;
+}
+
+html {
+  min-width: 320px;
+  background: var(--canvas);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(20 184 166 / 28%);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 8% 2%, rgb(204 251 241 / 35%), transparent 25rem),
+    var(--canvas);
+}
+
+.app-shell main {
+  min-height: 60vh;
+}
+
+.app-shell .rounded-2xl.border.border-slate-200.bg-white,
+.app-shell .rounded-2xl.border.border-slate-200.bg-white.p-6 {
+  border-color: var(--line);
+  box-shadow: 0 8px 26px rgb(22 43 39 / 5%);
+}
+
+.app-shell input:not([type="checkbox"]),
+.app-shell select,
+.app-shell textarea {
+  border-color: #d8e1dc;
+  border-radius: 12px;
+  background-color: #fff;
+  color: var(--ink);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell input:not([type="checkbox"]):focus,
+.app-shell select:focus,
+.app-shell textarea:focus {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(20 184 166 / 12%);
+}
+
+.app-shell table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-shell table thead th {
+  background: #f5f8f6;
+  color: #697975;
+  letter-spacing: 0.08em;
+}
+
+.app-shell table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.app-shell table tbody tr:hover {
+  background-color: #f7faf8;
+}
+
+.app-shell .bg-blue-600 {
+  box-shadow: 0 6px 16px rgb(13 148 136 / 18%);
+}
+
+.app-shell button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.site-nav {
+  border-color: rgb(228 234 230 / 85%);
+  background: rgb(250 252 250 / 88%);
+  box-shadow: 0 4px 24px rgb(23 43 42 / 4%);
+  backdrop-filter: blur(18px);
+}
+
+.site-footer {
+  background: #f1f5f2;
+}
+
+.page-heading {
+  letter-spacing: -0.035em;
+}
+
+.auth-page {
+  background:
+    radial-gradient(circle at 15% 15%, rgb(153 246 228 / 34%), transparent 18rem),
+    radial-gradient(circle at 90% 85%, rgb(204 251 241 / 50%), transparent 24rem);
+}
+
+.auth-card {
+  box-shadow: 0 24px 70px rgb(17 53 48 / 12%);
+}
+
+.dashboard-heading {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(13 98 93 / 15%);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(94 234 212 / 24%), transparent 14rem),
+    linear-gradient(120deg, #102d2b, #164c47 70%, #0d625b);
+  color: white;
+  box-shadow: 0 18px 42px rgb(15 65 58 / 13%);
+}
+
+.dashboard-heading::after {
+  position: absolute;
+  top: -4.5rem;
+  right: 8%;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.dashboard-heading h1,
+.dashboard-heading p {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-heading .text-slate-500 {
+  color: rgb(236 253 250 / 75%);
+}
+
+.dashboard-heading .text-slate-800 {
+  color: #fff;
+}
+
+.admin-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd9d3 transparent;
+}
+
+.seat-deck {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 85%), rgb(239 246 242 / 92%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -13,4 +216,3 @@
     display: none !important;
   }
 }
-

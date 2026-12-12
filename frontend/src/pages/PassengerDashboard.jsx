@@ -64,12 +64,13 @@ function PassengerDashboard({ user }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="dashboard-heading mb-8 flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-teal-100">Passenger dashboard</p>
+          <h1 className="page-heading text-2xl font-bold text-slate-900 sm:text-3xl">
             Welcome back, {user?.name}
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500">
             Manage your bus bookings, download tickets, and review payments.
           </p>
         </div>

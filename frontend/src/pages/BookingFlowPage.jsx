@@ -250,6 +250,19 @@ function BookingFlowPage({ user, mode = 'schedule' }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-teal-700">Your journey, your way</p>
+        <h1 className="page-heading mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          {step === 1 ? 'Choose your seat' : step === 2 ? 'Complete your booking' : 'You’re all set'}
+        </h1>
+        <p className="mt-1 text-sm text-slate-500">
+          {step === 1
+            ? 'Pick a seat and add passenger details to continue.'
+            : step === 2
+              ? 'Review your payment details and confirm your trip.'
+              : 'Your ticket is ready. Have a wonderful journey.'}
+        </p>
+      </div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <Link
           to={mode === 'payment' ? '/passenger/dashboard' : '/'}
@@ -260,15 +273,15 @@ function BookingFlowPage({ user, mode = 'schedule' }) {
         </Link>
 
         <div className="flex items-center gap-2 text-xs font-semibold">
-          <span className={`rounded-full px-3 py-1 ${step === 1 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
+          <span className={`rounded-full px-3.5 py-1.5 ${step === 1 ? 'bg-teal-700 text-white shadow-sm' : 'bg-white text-slate-500 ring-1 ring-slate-200'}`}>
             1. Select Seats
           </span>
           <span className="text-slate-400">→</span>
-          <span className={`rounded-full px-3 py-1 ${step === 2 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
+          <span className={`rounded-full px-3.5 py-1.5 ${step === 2 ? 'bg-teal-700 text-white shadow-sm' : 'bg-white text-slate-500 ring-1 ring-slate-200'}`}>
             2. Sandbox Payment
           </span>
           <span className="text-slate-400">→</span>
-          <span className={`rounded-full px-3 py-1 ${step === 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
+          <span className={`rounded-full px-3.5 py-1.5 ${step === 3 ? 'bg-teal-700 text-white shadow-sm' : 'bg-white text-slate-500 ring-1 ring-slate-200'}`}>
             3. Ticket Issued
           </span>
         </div>
